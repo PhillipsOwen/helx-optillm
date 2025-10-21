@@ -1,0 +1,2 @@
+helm -n helx-ai-sandbox upgrade --install helx-optillm ./k8s-deploy/
+helm -n helx-ai-sandbox delete helx-optillm

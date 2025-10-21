@@ -1,0 +1,47 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: optillm
+  name: optillm
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: optillm
+  template:
+    metadata:
+      labels:
+        app: optillm
+    spec:
+      containers:
+      - name: optillm
+        image: ghcr.io/codelion/optillm:latest
+        imagePullPolicy: IfNotPresent
+
+        ports:
+          - containerPort: 8000
+            protocol: TCP
+
+        resources:
+          requests:
+            cpu: 500m
+            memory: "256Mi"
+          limits:
+            cpu: 1000m
+            memory: "1Gi"
+
+        env:
+          - name: AZURE_API_BASE
+            valueFrom:
+              secretKeyRef:
+                name: vllm-fastapi-keys
+                key: azure-openapi-endpoint
+          - name: AZURE_API_VERSION
+            value: "latest"
+          - name: AZURE_OPENAI_API_KEY
+            valueFrom:
+              secretKeyRef:
+                name: vllm-fastapi-keys
+                key: azure-openapi-api-key
